@@ -64,6 +64,7 @@ public class ComunaService {
         if (comuna.getRegion() != null) {
             dto.setRegionId(comuna.getRegion().getId());
         }
+        dto.setNombreRegion(comuna.getRegion().getNombreRegion());
         return dto;
     }
 
