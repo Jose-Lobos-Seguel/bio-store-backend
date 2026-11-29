@@ -21,8 +21,8 @@ public class DireccionService {
     public DireccionDTO toDTO(Direccion direccion) {
         DireccionDTO dto = new DireccionDTO();
         dto.setId(direccion.getId());
-        dto.setCalle(direccion.getNombreCalle());
-        dto.setNumero(direccion.getNumeroVivienda());
+        dto.setNombreCalle(direccion.getNombreCalle());
+        dto.setNumeroVivienda(direccion.getNumeroVivienda());
         dto.setReferencia(direccion.getReferencia());
 
         if (direccion.getUsuario() != null) {
@@ -31,13 +31,14 @@ public class DireccionService {
         if (direccion.getComuna() != null) {
             dto.setComunaId(direccion.getComuna().getId());
         }
+        dto.setNombreComuna(direccion.getComuna().getNombreComuna());;
         return dto;
     }
 
     public Direccion toEntity(DireccionDTO dto) {
         Direccion entidad = new Direccion();
-        entidad.setNombreCalle(dto.getCalle());
-        entidad.setNumeroVivienda(dto.getNumero());
+        entidad.setNombreCalle(dto.getNombreCalle());
+        entidad.setNumeroVivienda(dto.getNumeroVivienda());
         entidad.setReferencia(dto.getReferencia());
         entidad.setUsuario(usuarioRepository.getReferenceById(dto.getUsuarioId()));
         entidad.setComuna(comunaRepository.getReferenceById(dto.getComunaId()));
@@ -76,9 +77,9 @@ public class DireccionService {
         Direccion direccion = direccionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Direccion no encontrada con id: " + id));
 
-        direccion.setNombreCalle(dto.getCalle());
-        direccion.setNumeroVivienda(dto.getNumero());
-        direccion.setReferencia(dto.getComplemento());
+        direccion.setNombreCalle(dto.getNombreCalle());
+        direccion.setNumeroVivienda(dto.getNumeroVivienda());
+        direccion.setReferencia(dto.getReferencia());
         direccion.setUsuario(usuarioRepository.getReferenceById(dto.getUsuarioId()));
         direccion.setComuna(comunaRepository.getReferenceById(dto.getComunaId()));
 
