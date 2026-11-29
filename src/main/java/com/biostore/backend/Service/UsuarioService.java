@@ -59,6 +59,12 @@ public class UsuarioService {
         return toDTO(usuario);
     }
 
+    public UsuarioDTO obtenerUsuarioPorId(Integer Id){
+        Usuario usuario = usuarioRepository.findById(Id)
+            .orElseThrow(() -> new RuntimeException("No existe un usuario con el id: " + Id));
+        return toDTO(usuario);
+    }
+
     public UsuarioDTO crearUsuario(UsuarioDTO dto){
         Usuario usuario = toEntity(dto);
         Usuario guardado = usuarioRepository.save(usuario);

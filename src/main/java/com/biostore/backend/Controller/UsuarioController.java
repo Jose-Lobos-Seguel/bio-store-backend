@@ -37,6 +37,11 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.obtenerUsuarioPorCorreo(correo));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioDTO> obtenerUsuarioPorId(@PathVariable Integer id) {
+        return ResponseEntity.ok(usuarioService.obtenerUsuarioPorId(id));
+    }
+
     @PostMapping
     public ResponseEntity<UsuarioDTO> crearUsuario(@Valid @RequestBody UsuarioDTO dto) {
         UsuarioDTO creado = usuarioService.crearUsuario(dto);

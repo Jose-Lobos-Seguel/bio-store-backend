@@ -23,6 +23,7 @@ public class DireccionService {
         dto.setId(direccion.getId());
         dto.setNombreCalle(direccion.getNombreCalle());
         dto.setNumeroVivienda(direccion.getNumeroVivienda());
+        dto.setTipoVivienda(direccion.getTipoVivienda());
         dto.setReferencia(direccion.getReferencia());
 
         if (direccion.getUsuario() != null) {
@@ -40,6 +41,7 @@ public class DireccionService {
         entidad.setNombreCalle(dto.getNombreCalle());
         entidad.setNumeroVivienda(dto.getNumeroVivienda());
         entidad.setReferencia(dto.getReferencia());
+        entidad.setTipoVivienda(dto.getTipoVivienda());
         entidad.setUsuario(usuarioRepository.getReferenceById(dto.getUsuarioId()));
         entidad.setComuna(comunaRepository.getReferenceById(dto.getComunaId()));
         return entidad;
