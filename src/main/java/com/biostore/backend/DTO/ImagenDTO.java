@@ -18,7 +18,6 @@ public class ImagenDTO {
     @Size(max = 500, message = "La URL no puede superar los 500 caracteres")
     private String urlImagen;
 
-    @NotBlank(message = "El texto alternativo no puede estar vacio")
     @Size(min = 2, max = 75, message = "El campo debe contener entre 2 y 75 caracteres")
     private String textoAlternativo;
 

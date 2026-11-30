@@ -33,7 +33,6 @@ public class Imagen {
 
     @Column(nullable = false, length = 75)
     @Size(min = 2, max = 75, message = "El campo debe contener entre 2 y 75 caracteres")
-    @NotBlank(message = "El texto alternativo no puede estar vacio")
     //Ideal por si usamos varias imagenes para un producto tipo posiciones o verciones de una figura
     private String textoAlternativo;
 
