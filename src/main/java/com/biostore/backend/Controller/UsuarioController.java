@@ -32,7 +32,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.listarUsuarios());
     }
 
-    @GetMapping("/{correo}")
+    @GetMapping("/correo/{correo}")
     public ResponseEntity<UsuarioDTO> obtenerUsuarioPorCorreo(@PathVariable String correo) {
         return ResponseEntity.ok(usuarioService.obtenerUsuarioPorCorreo(correo));
     }
