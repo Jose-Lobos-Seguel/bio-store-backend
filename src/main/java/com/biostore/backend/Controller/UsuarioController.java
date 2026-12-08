@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.biostore.backend.DTO.LoginRequest;
+import com.biostore.backend.DTO.LoginResponse;
 import com.biostore.backend.DTO.UsuarioDTO;
 import com.biostore.backend.Service.UsuarioService;
 
@@ -63,8 +64,8 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Boolean> validarCredenciales(@Valid @RequestBody LoginRequest request) {
-    boolean esValido = usuarioService.validarCredenciales(request.getEmail(), request.getPassword());
-    return ResponseEntity.ok(esValido);
+    public ResponseEntity<LoginResponse> validarUsuario(@Valid @RequestBody LoginRequest request) {
+        String token = usuarioService.validarUsuario(request.getEmail(), request.getPassword());
+        return ResponseEntity.ok(new LoginResponse(token));
     }
 }

@@ -2,8 +2,11 @@ package com.biostore.backend.Service;
 import com.biostore.backend.Repository.CarritoRepository;
 import com.biostore.backend.Repository.RolRepository;
 import com.biostore.backend.Repository.UsuarioRepository;
+import com.biostore.backend.Security.JwtService;
+
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.biostore.backend.DTO.UsuarioDTO;
 import com.biostore.backend.Model.Carrito;
@@ -18,13 +21,15 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
     private final CarritoRepository carritoRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public UsuarioDTO toDTO(Usuario usuario){
         
         UsuarioDTO dto = new UsuarioDTO();
 
         dto.setId(usuario.getId());
-        dto.setPassword(usuario.getPassword());
+        dto.setPassword(null);
         dto.setNombre(usuario.getNombre());
         dto.setEmail(usuario.getEmail());
         dto.setNumeroTelefonico(usuario.getNumeroTelefonico());
@@ -65,30 +70,33 @@ public class UsuarioService {
         return toDTO(usuario);
     }
 
-    public UsuarioDTO crearUsuario(UsuarioDTO dto){
+    public UsuarioDTO crearUsuario(UsuarioDTO dto) {
         Usuario usuario = toEntity(dto);
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         Usuario guardado = usuarioRepository.save(usuario);
         Carrito carrito = new Carrito();
         carrito.setUsuario(guardado);
         carritoRepository.save(carrito);
-        return toDTO(guardado);
-    }
+    return toDTO(guardado);
+}
 
-    public boolean validarCredenciales(String email, String password) {
-        if (email == null || password == null) {
-        return false;
-        }
+    public String validarUsuario(String email, String password) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+            .filter(u -> passwordEncoder.matches(password, u.getPassword()))
+            .orElseThrow(() -> new RuntimeException("Credenciales inválidas"));
 
-        return usuarioRepository.findByEmail(email)
-            .map(usuario -> usuario.getPassword() != null && usuario.getPassword().equals(password))
-            .orElse(false);
-    }
+        String nombreRol = usuario.getRol() != null ? usuario.getRol().getNombreRol() : "USER";
+    return jwtService.generarToken(usuario.getEmail(), nombreRol);
+}
 
     public UsuarioDTO actualizarUsuario(Integer id, UsuarioDTO dto){
         Usuario usuario = usuarioRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("No se pudo encontrar un usuario con el id: " + id));
 
-        usuario.setPassword(dto.getPassword());
+        if (dto.getPassword() != null && !dto.getPassword().isBlank()) {
+            usuario.setPassword(passwordEncoder.encode(dto.getPassword()));
+        }
+
         usuario.setNombre(dto.getNombre());
         usuario.setEmail(dto.getEmail());
         usuario.setNumeroTelefonico(dto.getNumeroTelefonico());

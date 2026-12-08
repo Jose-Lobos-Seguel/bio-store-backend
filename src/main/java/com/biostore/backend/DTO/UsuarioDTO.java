@@ -1,5 +1,7 @@
 package com.biostore.backend.DTO;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -15,8 +17,8 @@ public class UsuarioDTO {
 
     private Integer id;
 
-    @NotBlank(message = "La contraseña es obligatoria")
-    @Size(min = 8, max = 30, message = "El nombre no puede superar los 50 caracteres")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Size(min = 8, max = 100, message = "El nombre no puede superar los 50 caracteres")
     private String password;
 
     @NotBlank(message = "El nombre es obligatorio")
