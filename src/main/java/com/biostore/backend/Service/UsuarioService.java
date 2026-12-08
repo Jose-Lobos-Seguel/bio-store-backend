@@ -8,6 +8,8 @@ import java.util.List;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.biostore.backend.DTO.LoginResponse;
 import com.biostore.backend.DTO.UsuarioDTO;
 import com.biostore.backend.Model.Carrito;
 import com.biostore.backend.Model.Usuario;
@@ -80,13 +82,26 @@ public class UsuarioService {
     return toDTO(guardado);
 }
 
-    public String validarUsuario(String email, String password) {
-        Usuario usuario = usuarioRepository.findByEmail(email)
+    public LoginResponse validarUsuario(String email, String password) {
+    Usuario usuario = usuarioRepository.findByEmail(email)
             .filter(u -> passwordEncoder.matches(password, u.getPassword()))
             .orElseThrow(() -> new RuntimeException("Credenciales inválidas"));
 
-        String nombreRol = usuario.getRol() != null ? usuario.getRol().getNombreRol() : "USER";
-    return jwtService.generarToken(usuario.getEmail(), nombreRol);
+    Integer rolId = usuario.getRol() != null ? usuario.getRol().getId() : null;
+    String nombreRol = (usuario.getRol() != null && usuario.getRol().getNombreRol() != null)
+            ? usuario.getRol().getNombreRol()
+            : "USER";
+
+    String token = jwtService.generarToken(usuario.getEmail(), nombreRol);
+
+    return new LoginResponse(
+            token,
+            usuario.getId(),
+            usuario.getNombre(),
+            usuario.getEmail(),
+            rolId,
+            nombreRol
+    );
 }
 
     public UsuarioDTO actualizarUsuario(Integer id, UsuarioDTO dto){

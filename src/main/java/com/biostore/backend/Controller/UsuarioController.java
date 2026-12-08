@@ -65,7 +65,7 @@ public class UsuarioController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> validarUsuario(@Valid @RequestBody LoginRequest request) {
-        String token = usuarioService.validarUsuario(request.getEmail(), request.getPassword());
-        return ResponseEntity.ok(new LoginResponse(token));
+        LoginResponse respuesta = usuarioService.validarUsuario(request.getEmail(), request.getPassword());
+        return ResponseEntity.ok(respuesta);
     }
 }
