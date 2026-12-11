@@ -86,6 +86,37 @@ public class ProductoService {
     }
 
     @Transactional
+    public ProductoDTO descontarStock(Integer id, Integer cantidad) {
+        if (cantidad == null || cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad a descontar debe ser mayor a 0");
+        }
+
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado con id: " + id));
+
+        Integer stockActual = producto.getStockProducto() != null ? producto.getStockProducto() : 0;
+        if (stockActual < cantidad) {
+            throw new RuntimeException("Stock insuficiente para el producto con id: " + id);
+        }
+
+        producto.setStockProducto(stockActual - cantidad);
+        return toDTO(productoRepository.save(producto));
+    }
+
+    @Transactional
+    public ProductoDTO setStock(Integer id, Integer nuevoStock) {
+        if (nuevoStock == null || nuevoStock < 0) {
+            throw new IllegalArgumentException("El stock no puede ser negativo");
+        }
+
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado con id: " + id));
+
+        producto.setStockProducto(nuevoStock);
+        return toDTO(productoRepository.save(producto));
+    }
+
+    @Transactional
     public void eliminarProducto(Integer id) {
         if (!productoRepository.existsById(id)) {
             throw new RuntimeException("Producto no encontrado con id: " + id);
